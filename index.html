@@ -1,0 +1,951 @@
+```html
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avelia Chantica Rahel Makiwawu — Profil Pribadi</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Konfigurasi Tailwind untuk Palet Warna & Tipografi -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              50: '#FDFCFB',
+              100: '#FAF8F5',
+              200: '#F3EFEA',
+              300: '#E6DFD5',
+            },
+            charcoal: {
+              700: '#334155',
+              800: '#1E293B',
+              900: '#0F172A',
+            },
+            terracotta: {
+              50: '#FDF6F3',
+              100: '#FAEAE3',
+              200: '#F4D1C3',
+              400: '#D98A70',
+              500: '#C86D51',
+              600: '#B0583D',
+            },
+            amberwarm: {
+              500: '#D97706',
+              600: '#B45309',
+            },
+            goldsoft: {
+              300: '#E8D5B7',
+              400: '#D4AF37',
+              500: '#C5A059',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 10px 40px -10px rgba(30, 41, 59, 0.06)',
+            'card': '0 4px 24px -2px rgba(200, 109, 81, 0.08)',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-cream-100 text-charcoal-800 font-sans antialiased selection:bg-terracotta-200 selection:text-charcoal-900 overflow-x-hidden">
+
+  <!-- Toast Notification Container (Menggantikan alert()) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Navigasi Atas (Sticky Navbar) -->
+  <header class="sticky top-0 z-40 bg-cream-100/90 backdrop-blur-md border-b border-cream-300/70 transition-all">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16 sm:h-20">
+        <!-- Brand / Logo Inisial -->
+        <a href="#beranda" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-terracotta-500 to-amberwarm-500 text-white flex items-center justify-center font-serif font-bold text-lg shadow-sm group-hover:scale-105 transition-transform">
+            AC
+          </div>
+          <div class="flex flex-col">
+            <span class="font-serif font-bold text-base sm:text-lg text-charcoal-800 leading-tight">Avelia Makiwawu</span>
+            <span class="text-[11px] uppercase tracking-widest text-terracotta-500 font-semibold">Portofolio Pribadi</span>
+          </div>
+        </a>
+
+        <!-- Menu Navigasi Desktop -->
+        <nav class="hidden md:flex items-center space-x-8">
+          <a href="#beranda" class="text-sm font-medium text-charcoal-700 hover:text-terracotta-500 transition-colors py-2">Beranda</a>
+          <a href="#tentang" class="text-sm font-medium text-charcoal-700 hover:text-terracotta-500 transition-colors py-2">Tentang Saya</a>
+          <a href="#minat-bakat" class="text-sm font-medium text-charcoal-700 hover:text-terracotta-500 transition-colors py-2">Minat & Bakat</a>
+          <a href="#pendidikan" class="text-sm font-medium text-charcoal-700 hover:text-terracotta-500 transition-colors py-2">Pendidikan</a>
+          <a href="#kontak" class="px-5 py-2.5 rounded-full bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-semibold shadow-sm transition-all hover:shadow">
+            Kontak
+          </a>
+        </nav>
+
+        <!-- Tombol Menu Mobile -->
+        <button id="mobile-menu-btn" type="button" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl text-charcoal-800 hover:bg-cream-200 focus:outline-none transition-colors">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Dropdown Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-cream-300 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+      <a href="#beranda" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal-800 hover:bg-terracotta-50 hover:text-terracotta-500 transition-colors">Beranda</a>
+      <a href="#tentang" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal-800 hover:bg-terracotta-50 hover:text-terracotta-500 transition-colors">Tentang Saya</a>
+      <a href="#minat-bakat" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal-800 hover:bg-terracotta-50 hover:text-terracotta-500 transition-colors">Minat & Bakat</a>
+      <a href="#pendidikan" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal-800 hover:bg-terracotta-50 hover:text-terracotta-500 transition-colors">Pendidikan</a>
+      <a href="#kontak" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-white bg-terracotta-500 text-center mt-2">Kontak Saya</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION (Foto di Bagian Depan) -->
+    <section id="beranda" class="relative pt-10 pb-20 sm:pt-16 sm:pb-28 overflow-hidden">
+      <!-- Dekorasi Latar Halus -->
+      <div class="absolute top-0 right-0 -translate-y-12 translate-x-1/4 w-96 h-96 rounded-full bg-terracotta-200/30 blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-0 left-0 translate-y-1/4 -translate-x-1/4 w-80 h-80 rounded-full bg-goldsoft-300/30 blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
+          
+          <!-- Bingkai Foto Profil Utama di Bagian Depan -->
+          <div class="w-full lg:w-5/12 flex flex-col items-center">
+            <div class="relative group">
+              <!-- Aksen Bingkai Emas & Terracotta -->
+              <div class="absolute -inset-2.5 rounded-[2.25rem] bg-gradient-to-tr from-terracotta-500 via-goldsoft-400 to-amberwarm-500 opacity-30 blur-sm group-hover:opacity-50 transition-opacity duration-500"></div>
+              
+              <!-- Kontainer Foto -->
+              <div class="relative w-64 h-72 sm:w-72 sm:h-80 md:w-80 md:h-96 rounded-[2rem] bg-white p-2.5 shadow-soft border border-cream-300 overflow-hidden">
+                <div class="w-full h-full rounded-[1.5rem] overflow-hidden relative bg-gradient-to-b from-terracotta-50 via-cream-200 to-goldsoft-300/50 flex flex-col items-center justify-center">
+                  
+                  <!-- Gambar Profil (Tersembunyi sampai foto diunggah) -->
+                  <img id="profile-photo-img" src="" alt="Foto Profil Avelia Chantica Rahel Makiwawu" class="hidden w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
+
+                  <!-- Placeholder Anggun (Tampil saat belum ada foto) -->
+                  <div id="profile-photo-placeholder" class="flex flex-col items-center justify-center text-center p-6 w-full h-full">
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white/90 border-2 border-goldsoft-400/60 shadow-sm flex items-center justify-center mb-4 relative">
+                      <span class="font-serif text-3xl sm:text-4xl font-bold text-terracotta-500 tracking-wider">AC</span>
+                      <!-- Siluet halus di belakang inisial -->
+                      <svg class="w-12 h-12 text-terracotta-400/20 absolute bottom-1" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+                      </svg>
+                    </div>
+                    <p class="font-serif text-base font-semibold text-charcoal-800">Avelia Chantica</p>
+                    <p class="text-xs text-charcoal-700/80 mt-1 max-w-[180px]">Klik tombol di bawah untuk memasang foto profil Anda</p>
+                  </div>
+
+                  <!-- Overlay Gradient Bawah untuk Tombol Unggah -->
+                  <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-charcoal-900/70 via-charcoal-900/30 to-transparent flex justify-center gap-2">
+                    <label for="photo-upload-input" class="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/95 hover:bg-white text-charcoal-800 text-xs font-semibold shadow-md transition-all active:scale-95">
+                      <svg class="w-4 h-4 text-terracotta-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                      </svg>
+                      <span id="upload-btn-text">Unggah Foto</span>
+                    </label>
+                    <button id="remove-photo-btn" type="button" title="Hapus Foto" class="hidden p-2 rounded-full bg-white/90 hover:bg-red-50 text-red-600 shadow-md transition-all active:scale-95">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      </svg>
+                    </button>
+                  </div>
+                  <input id="photo-upload-input" type="file" accept="image/*" class="hidden" />
+                </div>
+              </div>
+
+              <!-- Badge Mengambang Domisili -->
+              <div class="hidden sm:flex items-center gap-2 bg-white px-4 py-2.5 rounded-2xl shadow-card border border-cream-300 absolute -bottom-4 -right-4">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span class="text-xs font-semibold text-charcoal-800">Berdomisili di Manado</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Teks Perkenalan Utama -->
+          <div class="w-full lg:w-7/12 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-terracotta-100/80 border border-terracotta-200 text-terracotta-600 text-xs sm:text-sm font-semibold mb-5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+              </svg>
+              <span>Selamat Datang di Profil Pribadi Saya</span>
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-bold text-charcoal-900 leading-tight mb-4">
+              Avelia Chantica <br class="hidden sm:inline" />
+              <span class="text-terracotta-500">Rahel Makiwawu</span>
+            </h1>
+
+            <p class="text-base sm:text-lg font-medium text-amberwarm-600 mb-5">
+              Mahasiswa Universitas Sam Ratulangi &bull; Perantau dari Kotamobagu
+            </p>
+
+            <p class="text-charcoal-700 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+              Pribadi muda yang mandiri, disiplin, dan antusias dalam dunia bisnis, manajemen, serta pelayanan. Selalu bersemangat untuk bertumbuh, beradaptasi, dan membangun relasi baru di setiap langkah perjalanan.
+            </p>
+
+            <!-- Tombol Aksi Utama -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+              <a href="#kontak" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-sm sm:text-base shadow-md hover:shadow-lg transition-all">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                <span>Hubungi Saya</span>
+              </a>
+
+              <a href="https://instagram.com/av_eeel" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-white hover:bg-cream-200 text-charcoal-800 border border-cream-300 font-semibold text-sm sm:text-base shadow-sm transition-all">
+                <svg class="w-5 h-5 text-terracotta-500" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+                <span>Instagram @av_eeel</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BAGIAN TENTANG SAYA & BIODATA SINGKAT -->
+    <section id="tentang" class="py-16 sm:py-24 bg-white border-y border-cream-300/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Header Section -->
+        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+          <span class="text-xs font-bold uppercase tracking-widest text-terracotta-500">Mengenal Lebih Dekat</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal-900 mt-2">Tentang Saya & Biodata</h2>
+          <div class="w-16 h-1 bg-gradient-to-r from-terracotta-500 to-goldsoft-400 mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          
+          <!-- Narasi Tentang Saya -->
+          <div class="lg:col-span-7 bg-cream-100 rounded-3xl p-6 sm:p-10 border border-cream-300/80 shadow-soft relative">
+            <svg class="w-10 h-10 text-terracotta-400/30 mb-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+            </svg>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-charcoal-900 mb-4">
+              Perjalanan Merantau & Pendewasaan Diri
+            </h3>
+            <p class="text-charcoal-700 text-base sm:text-[17px] leading-relaxed text-justify sm:text-left">
+              Halo! Perkenalkan saya <strong class="font-semibold text-charcoal-900">Avelia Chantica Rahel Makiwawu</strong>. Saya adalah seorang mahasiswa perantau yang berasal dari Kotamobagu dan saat ini menempuh pendidikan di <strong class="font-semibold text-charcoal-900">Universitas Sam Ratulangi, Manado</strong>. Hidup jauh dari keluarga mengajarkan saya untuk menjadi pribadi yang lebih mandiri, disiplin, bertanggung jawab, dan mampu beradaptasi dengan lingkungan baru. Saya memiliki semangat untuk terus belajar, mengembangkan kemampuan diri, serta mencari pengalaman dan relasi baru. Bagi saya, merantau bukan hanya tentang menempuh pendidikan, tetapi juga tentang proses pendewasaan diri, belajar menghadapi tantangan, dan berusaha meraih cita-cita demi masa depan yang lebih baik.
+            </p>
+
+            <!-- Nilai Diri Singkat -->
+            <div class="mt-8 pt-6 border-t border-cream-300 flex flex-wrap gap-2.5">
+              <span class="px-3.5 py-1.5 rounded-full bg-white text-charcoal-800 text-xs font-semibold border border-cream-300">Mandiri</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-white text-charcoal-800 text-xs font-semibold border border-cream-300">Disiplin</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-white text-charcoal-800 text-xs font-semibold border border-cream-300">Bertanggung Jawab</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-white text-charcoal-800 text-xs font-semibold border border-cream-300">Adaptif</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-white text-charcoal-800 text-xs font-semibold border border-cream-300">Pembelajar Aktif</span>
+            </div>
+          </div>
+
+          <!-- Kartu Biodata Terstruktur -->
+          <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-cream-300 shadow-card">
+            <h3 class="font-serif text-xl font-bold text-charcoal-900 mb-6 flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-terracotta-100 text-terracotta-500 flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+              </span>
+              <span>Biodata Diri</span>
+            </h3>
+
+            <div class="space-y-5">
+              <!-- Item 1 -->
+              <div class="flex items-start gap-4 p-3.5 rounded-2xl bg-cream-50 border border-cream-200">
+                <div class="w-10 h-10 rounded-xl bg-terracotta-500/10 text-terracotta-600 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-charcoal-700/70">Nama Lengkap</p>
+                  <p class="text-sm sm:text-base font-bold text-charcoal-900 mt-0.5">Avelia Chantica Rahel Makiwawu</p>
+                </div>
+              </div>
+
+              <!-- Item 2 -->
+              <div class="flex items-start gap-4 p-3.5 rounded-2xl bg-cream-50 border border-cream-200">
+                <div class="w-10 h-10 rounded-xl bg-amberwarm-500/10 text-amberwarm-600 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-charcoal-700/70">Tempat, Tanggal Lahir</p>
+                  <p class="text-sm sm:text-base font-bold text-charcoal-900 mt-0.5">Kotamobagu, 07 Juli 2008</p>
+                </div>
+              </div>
+
+              <!-- Item 3 -->
+              <div class="flex items-start gap-4 p-3.5 rounded-2xl bg-cream-50 border border-cream-200">
+                <div class="w-10 h-10 rounded-xl bg-terracotta-500/10 text-terracotta-600 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-charcoal-700/70">Domisili Saat Ini</p>
+                  <p class="text-sm sm:text-base font-bold text-charcoal-900 mt-0.5">Manado, Sulawesi Utara</p>
+                </div>
+              </div>
+
+              <!-- Item 4 -->
+              <div class="flex items-start gap-4 p-3.5 rounded-2xl bg-cream-50 border border-cream-200">
+                <div class="w-10 h-10 rounded-xl bg-amberwarm-500/10 text-amberwarm-600 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-charcoal-700/70">Status Pendidikan</p>
+                  <p class="text-sm sm:text-base font-bold text-charcoal-900 mt-0.5">Mahasiswa (Universitas Sam Ratulangi)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BAGIAN MINAT, KEAHLIAN & BAKAT -->
+    <section id="minat-bakat" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Header Section -->
+        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+          <span class="text-xs font-bold uppercase tracking-widest text-terracotta-500">Potensi & Ketertarikan</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal-900 mt-2">Minat, Keahlian & Bakat</h2>
+          <p class="text-charcoal-700 mt-3 text-sm sm:text-base">
+            Bidang yang saya tekuni serta kemampuan interpersonal yang terus saya kembangkan untuk meraih cita-cita.
+          </p>
+          <div class="w-16 h-1 bg-gradient-to-r from-terracotta-500 to-goldsoft-400 mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
+          
+          <!-- Kelompok 1: Minat & Fokus -->
+          <div class="bg-white rounded-3xl p-6 sm:p-9 border border-cream-300 shadow-soft">
+            <div class="flex items-center gap-3.5 mb-7">
+              <div class="w-12 h-12 rounded-2xl bg-terracotta-500 text-white flex items-center justify-center shadow-sm">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-charcoal-900">Minat & Fokus</h3>
+                <p class="text-xs sm:text-sm text-charcoal-700/80">Bidang ketertarikan & eksplorasi karier</p>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <!-- Minat 1 -->
+              <div class="group flex items-center gap-4 p-4 rounded-2xl bg-cream-100/80 hover:bg-terracotta-50 border border-cream-200 hover:border-terracotta-200 transition-all">
+                <div class="w-10 h-10 rounded-xl bg-white text-terracotta-500 flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="font-bold text-charcoal-900 text-sm sm:text-base">Bisnis dan Kewirausahaan</h4>
+                  <p class="text-xs text-charcoal-700 mt-0.5">Tertarik pada dunia usaha, inovasi produk, dan kemandirian finansial.</p>
+                </div>
+              </div>
+
+              <!-- Minat 2 -->
+              <div class="group flex items-center gap-4 p-4 rounded-2xl bg-cream-100/80 hover:bg-terracotta-50 border border-cream-200 hover:border-terracotta-200 transition-all">
+                <div class="w-10 h-10 rounded-xl bg-white text-terracotta-500 flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="font-bold text-charcoal-900 text-sm sm:text-base">Manajemen dan Pemasaran</h4>
+                  <p class="text-xs text-charcoal-700 mt-0.5">Memahami pengelolaan strategi, perencanaan, dan komunikasi nilai kepada pasar.</p>
+                </div>
+              </div>
+
+              <!-- Minat 3 -->
+              <div class="group flex items-center gap-4 p-4 rounded-2xl bg-cream-100/80 hover:bg-terracotta-50 border border-cream-200 hover:border-terracotta-200 transition-all">
+                <div class="w-10 h-10 rounded-xl bg-white text-terracotta-500 flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="font-bold text-charcoal-900 text-sm sm:text-base">Pelayanan dan Perhotelan</h4>
+                  <p class="text-xs text-charcoal-700 mt-0.5">Ketertarikan pada standar keramahan (hospitality) dan kepuasan pelanggan.</p>
+                </div>
+              </div>
+
+              <!-- Minat 4 -->
+              <div class="group flex items-center gap-4 p-4 rounded-2xl bg-cream-100/80 hover:bg-terracotta-50 border border-cream-200 hover:border-terracotta-200 transition-all">
+                <div class="w-10 h-10 rounded-xl bg-white text-terracotta-500 flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="font-bold text-charcoal-900 text-sm sm:text-base">Berorganisasi dan Membangun Relasi</h4>
+                  <p class="text-xs text-charcoal-700 mt-0.5">Senang berjejaring, bertukar pikiran, dan berkontribusi dalam komunitas.</p>
+                </div>
+              </div>
+
+              <!-- Minat 5 -->
+              <div class="group flex items-center gap-4 p-4 rounded-2xl bg-cream-100/80 hover:bg-terracotta-50 border border-cream-200 hover:border-terracotta-200 transition-all">
+                <div class="w-10 h-10 rounded-xl bg-white text-terracotta-500 flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="font-bold text-charcoal-900 text-sm sm:text-base">Mempelajari Hal Baru & Pengembangan Kreativitas</h4>
+                  <p class="text-xs text-charcoal-700 mt-0.5">Terbuka pada wawasan baru untuk mengasah potensi dan keterampilan diri.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kelompok 2: Bakat & Kemampuan Diri -->
+          <div class="bg-white rounded-3xl p-6 sm:p-9 border border-cream-300 shadow-soft">
+            <div class="flex items-center gap-3.5 mb-7">
+              <div class="w-12 h-12 rounded-2xl bg-amberwarm-500 text-white flex items-center justify-center shadow-sm">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-charcoal-900">Bakat & Kemampuan Diri</h3>
+                <p class="text-xs sm:text-sm text-charcoal-700/80">Kekuatan karakter & keterampilan sosial</p>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <!-- Bakat 1 -->
+              <div class="group flex items-center gap-4 p-4 rounded-2xl bg-cream-100/80 hover:bg-amber-50/70 border border-cream-200 hover:border-amber-200 transition-all">
+                <div class="w-10 h-10 rounded-xl bg-white text-amberwarm-600 flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="font-bold text-charcoal-900 text-sm sm:text-base">Komunikasi Interpersonal</h4>
+                  <p class="text-xs text-charcoal-700 mt-0.5">Mampu menyampaikan gagasan dengan jelas, ramah, dan penuh empati.</p>
+                </div>
+              </div>
+
+              <!-- Bakat 2 -->
+              <div class="group flex items-center gap-4 p-4 rounded-2xl bg-cream-100/80 hover:bg-amber-50/70 border border-cream-200 hover:border-amber-200 transition-all">
+                <div class="w-10 h-10 rounded-xl bg-white text-amberwarm-600 flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="font-bold text-charcoal-900 text-sm sm:text-base">Kerja Sama Tim (Teamwork)</h4>
+                  <p class="text-xs text-charcoal-700 mt-0.5">Kolaboratif, menghargai pendapat rekan, dan berkontribusi aktif mencapai tujuan bersama.</p>
+                </div>
+              </div>
+
+              <!-- Bakat 3 -->
+              <div class="group flex items-center gap-4 p-4 rounded-2xl bg-cream-100/80 hover:bg-amber-50/70 border border-cream-200 hover:border-amber-200 transition-all">
+                <div class="w-10 h-10 rounded-xl bg-white text-amberwarm-600 flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="font-bold text-charcoal-900 text-sm sm:text-base">Membangun Hubungan Sosial</h4>
+                  <p class="text-xs text-charcoal-700 mt-0.5">Mudah akrab, menjaga keharmonisan, dan menjalin koneksi positif dengan berbagai kalangan.</p>
+                </div>
+              </div>
+
+              <!-- Bakat 4 -->
+              <div class="group flex items-center gap-4 p-4 rounded-2xl bg-cream-100/80 hover:bg-amber-50/70 border border-cream-200 hover:border-amber-200 transition-all">
+                <div class="w-10 h-10 rounded-xl bg-white text-amberwarm-600 flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="font-bold text-charcoal-900 text-sm sm:text-base">Adaptasi Lingkungan Baru</h4>
+                  <p class="text-xs text-charcoal-700 mt-0.5">Teruji sebagai perantau yang sigap menyesuaikan diri dengan dinamika dan budaya baru.</p>
+                </div>
+              </div>
+
+              <!-- Bakat 5 -->
+              <div class="group flex items-center gap-4 p-4 rounded-2xl bg-cream-100/80 hover:bg-amber-50/70 border border-cream-200 hover:border-amber-200 transition-all">
+                <div class="w-10 h-10 rounded-xl bg-white text-amberwarm-600 flex items-center justify-center shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="font-bold text-charcoal-900 text-sm sm:text-base">Kreativitas & Kemauan Belajar Tinggi</h4>
+                  <p class="text-xs text-charcoal-700 mt-0.5">Antusias mencoba hal baru dan menghadirkan ide segar dalam menyelesaikan tantangan.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BAGIAN RIWAYAT PENDIDIKAN, PENGALAMAN ORGANISASI & PRESTASI -->
+    <section id="pendidikan" class="py-16 sm:py-24 bg-white border-y border-cream-300/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Header Section -->
+        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+          <span class="text-xs font-bold uppercase tracking-widest text-terracotta-500">Jejak Langkah & Pengembangan</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal-900 mt-2">Pendidikan & Pengalaman</h2>
+          <div class="w-16 h-1 bg-gradient-to-r from-terracotta-500 to-goldsoft-400 mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          
+          <!-- Riwayat Pendidikan (Timeline Bersih) -->
+          <div class="lg:col-span-6 bg-cream-100 rounded-3xl p-6 sm:p-9 border border-cream-300/80 shadow-soft flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-8">
+                <div class="w-11 h-11 rounded-2xl bg-terracotta-500 text-white flex items-center justify-center shadow-sm">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 14l9-5-9-5-9 5 9 5z" />
+                    <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
+                  </svg>
+                </div>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-charcoal-900">Riwayat Pendidikan</h3>
+              </div>
+
+              <!-- Timeline -->
+              <div class="relative pl-8 border-l-2 border-terracotta-400/50 space-y-8">
+                <!-- Item Aktif -->
+                <div class="relative">
+                  <span class="absolute -left-[41px] top-1 w-4 h-4 rounded-full bg-terracotta-500 ring-4 ring-terracotta-100"></span>
+                  <div class="inline-block px-3 py-1 rounded-full bg-terracotta-500 text-white text-xs font-bold mb-2">
+                    Sekarang (Aktif Kuliah)
+                  </div>
+                  <h4 class="font-serif text-lg sm:text-xl font-bold text-charcoal-900">
+                    Universitas Sam Ratulangi (UNSRAT)
+                  </h4>
+                  <p class="text-sm font-semibold text-amberwarm-600 mt-0.5">Manado, Sulawesi Utara</p>
+                  <p class="text-sm text-charcoal-700 mt-2 leading-relaxed">
+                    Menempuh pendidikan tinggi sebagai mahasiswa perantau dari Kotamobagu dengan fokus membangun fondasi akademis, kemandirian, dan keterampilan profesional.
+                  </p>
+                </div>
+
+                <!-- Item Sebelumnya -->
+                <div class="relative">
+                  <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-goldsoft-400 ring-4 ring-cream-200"></span>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-charcoal-700/70">Asal Daerah</span>
+                  <h4 class="font-bold text-base text-charcoal-800 mt-0.5">
+                    Pendidikan Menengah di Kotamobagu
+                  </h4>
+                  <p class="text-xs sm:text-sm text-charcoal-700 mt-1">
+                    Menyelesaikan pendidikan dasar hingga menengah di kota kelahiran sebelum melanjutkan studi ke Manado.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pengalaman Organisasi & Prestasi -->
+          <div class="lg:col-span-6 flex flex-col gap-6">
+            
+            <!-- Kartu Pengalaman Organisasi -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-cream-300 shadow-card flex-1">
+              <div class="flex items-start justify-between gap-4 mb-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-2xl bg-amberwarm-500/10 text-amberwarm-600 flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="font-serif text-xl font-bold text-charcoal-900">Pengalaman Organisasi</h3>
+                    <span class="text-xs font-medium text-charcoal-700/70">Status Saat Ini: &mdash; (Belum Ada Catatan Formal)</span>
+                  </div>
+                </div>
+              </div>
+              <p class="text-sm sm:text-base text-charcoal-700 leading-relaxed bg-cream-50 p-4 rounded-2xl border border-cream-200">
+                Saat ini sedang berfokus pada masa awal adaptasi perkuliahan di Universitas Sam Ratulangi. Sangat terbuka dan antusias untuk bergabung dalam organisasi kemahasiswaan, kepanitiaan kampus, maupun komunitas pengembangan diri ke depannya.
+              </p>
+            </div>
+
+            <!-- Kartu Prestasi -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-cream-300 shadow-card flex-1">
+              <div class="flex items-start justify-between gap-4 mb-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-2xl bg-terracotta-500/10 text-terracotta-600 flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="font-serif text-xl font-bold text-charcoal-900">Prestasi & Pencapaian</h3>
+                    <span class="text-xs font-medium text-charcoal-700/70">Status Saat Ini: &mdash; (Dalam Proses Bertumbuh)</span>
+                  </div>
+                </div>
+              </div>
+              <p class="text-sm sm:text-base text-charcoal-700 leading-relaxed bg-cream-50 p-4 rounded-2xl border border-cream-200">
+                Terus mempersiapkan diri dengan mengasah keterampilan komunikasi, manajemen, dan kewirausahaan untuk berpartisipasi dalam berbagai kompetisi serta meraih pencapaian bermakna selama masa studi.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BAGIAN KONTAK & MEDIA SOSIAL -->
+    <section id="kontak" class="py-16 sm:py-24 relative">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Header Section -->
+        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+          <span class="text-xs font-bold uppercase tracking-widest text-terracotta-500">Mari Terhubung</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal-900 mt-2">Kontak & Media Sosial</h2>
+          <p class="text-charcoal-700 mt-3 text-sm sm:text-base">
+            Senang berkenalan dan menjalin relasi baru! Jangan ragu untuk menyapa melalui Instagram atau mengirimkan pesan email.
+          </p>
+          <div class="w-16 h-1 bg-gradient-to-r from-terracotta-500 to-goldsoft-400 mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+          
+          <!-- Kartu Informasi Kontak Interaktif -->
+          <div class="lg:col-span-5 space-y-4">
+            
+            <!-- Kartu Instagram -->
+            <a href="https://instagram.com/av_eeel" target="_blank" rel="noopener noreferrer" class="group block bg-white p-5 sm:p-6 rounded-3xl border border-cream-300 shadow-card hover:border-terracotta-400 transition-all">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amberwarm-500 via-terracotta-500 to-pink-600 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-charcoal-700/70">Instagram</p>
+                    <p class="text-base sm:text-lg font-bold text-charcoal-900 group-hover:text-terracotta-500 transition-colors">@av_eeel</p>
+                  </div>
+                </div>
+                <span class="w-9 h-9 rounded-full bg-cream-100 group-hover:bg-terracotta-500 group-hover:text-white flex items-center justify-center text-charcoal-700 transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </span>
+              </div>
+            </a>
+
+            <!-- Kartu Email dengan Tombol Salin -->
+            <div class="bg-white p-5 sm:p-6 rounded-3xl border border-cream-300 shadow-card">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-4 min-w-0">
+                  <div class="w-12 h-12 rounded-2xl bg-terracotta-100 text-terracotta-600 flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-charcoal-700/70">Alamat Email</p>
+                    <a href="mailto:aveliamakiwawu@gmail.com" class="text-sm sm:text-base font-bold text-charcoal-900 hover:text-terracotta-500 transition-colors truncate block">
+                      aveliamakiwawu@gmail.com
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-4 pt-3.5 border-t border-cream-200 flex items-center gap-2.5">
+                <button id="copy-email-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cream-100 hover:bg-terracotta-50 text-charcoal-800 hover:text-terracotta-600 border border-cream-300 text-xs font-semibold transition-all active:scale-95">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                  <span>Salin Email</span>
+                </button>
+                <a href="mailto:aveliamakiwawu@gmail.com" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-semibold transition-all">
+                  <span>Kirim Langsung</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Kartu Domisili -->
+            <div class="bg-white p-5 sm:p-6 rounded-3xl border border-cream-300 shadow-card">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-amberwarm-500/10 text-amberwarm-600 flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-charcoal-700/70">Domisili</p>
+                  <p class="text-base sm:text-lg font-bold text-charcoal-900">Manado, Sulawesi Utara</p>
+                  <p class="text-xs text-charcoal-700 mt-0.5">Berasal dari Kotamobagu</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Formulir Pesan Singkat -->
+          <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-9 border border-cream-300 shadow-soft">
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-charcoal-900 mb-2">Kirim Pesan Singkat</h3>
+            <p class="text-sm text-charcoal-700 mb-6">
+              Tulis pesan Anda di bawah ini untuk langsung membukanya di aplikasi email menuju <span class="font-semibold text-terracotta-600">aveliamakiwawu@gmail.com</span>.
+            </p>
+
+            <form id="contact-form" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="sender-name" class="block text-xs font-bold uppercase tracking-wider text-charcoal-700 mb-1.5">Nama Anda</label>
+                  <input type="text" id="sender-name" required placeholder="Masukkan nama Anda" class="w-full px-4 py-3 rounded-2xl bg-cream-50 border border-cream-300 text-charcoal-900 text-sm focus:outline-none focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-200 transition-all" />
+                </div>
+                <div>
+                  <label for="sender-subject" class="block text-xs font-bold uppercase tracking-wider text-charcoal-700 mb-1.5">Subjek Pesan</label>
+                  <input type="text" id="sender-subject" required placeholder="Contoh: Salam Kenal / Kolaborasi" class="w-full px-4 py-3 rounded-2xl bg-cream-50 border border-cream-300 text-charcoal-900 text-sm focus:outline-none focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-200 transition-all" />
+                </div>
+              </div>
+
+              <div>
+                <label for="sender-message" class="block text-xs font-bold uppercase tracking-wider text-charcoal-700 mb-1.5">Isi Pesan</label>
+                <textarea id="sender-message" rows="4" required placeholder="Tuliskan pesan atau sapaan Anda untuk Avelia..." class="w-full px-4 py-3 rounded-2xl bg-cream-50 border border-cream-300 text-charcoal-900 text-sm focus:outline-none focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-200 transition-all resize-none"></textarea>
+              </div>
+
+              <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-sm sm:text-base shadow-md hover:shadow-lg transition-all active:scale-95">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                </svg>
+                <span>Kirim Pesan via Email</span>
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Sederhana -->
+  <footer class="bg-white border-t border-cream-300 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-full bg-terracotta-500 text-white font-serif font-bold text-sm flex items-center justify-center">AC</span>
+        <span class="font-serif font-bold text-charcoal-900">Avelia Chantica Rahel Makiwawu</span>
+      </div>
+      <p class="text-xs sm:text-sm text-charcoal-700">
+        &copy; <span id="current-year"></span> Avelia Chantica Rahel Makiwawu. Hak Cipta Dilindungi.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Interaktivitas JavaScript -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Set Tahun Otomatis di Footer
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // 2. Sistem Notifikasi Toast Halus (Menggantikan alert())
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+
+        const toast = document.createElement('div');
+        const bgColor = type === 'error' ? 'bg-red-600' : 'bg-charcoal-900';
+        const iconColor = type === 'error' ? 'text-red-200' : 'text-emerald-400';
+
+        toast.className = `${bgColor} text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-medium transform translate-y-4 opacity-0 transition-all duration-300 pointer-events-auto border border-white/10`;
+        toast.innerHTML = `
+          <svg class="w-5 h-5 ${iconColor} shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg>
+          <span>${message}</span>
+        `;
+
+        container.appendChild(toast);
+
+        // Animasi masuk
+        requestAnimationFrame(() => {
+          toast.classList.remove('translate-y-4', 'opacity-0');
+        });
+
+        // Hilang otomatis setelah 3.2 detik
+        setTimeout(() => {
+          toast.classList.add('translate-y-4', 'opacity-0');
+          setTimeout(() => toast.remove(), 300);
+        }, 3200);
+      }
+
+      // 3. Menu Navigasi Mobile
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function toggleMobileMenu() {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        if (isHidden) {
+          mobileMenu.classList.remove('hidden');
+          iconOpen.classList.add('hidden');
+          iconClose.classList.remove('hidden');
+        } else {
+          mobileMenu.classList.add('hidden');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+        }
+      }
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+      }
+
+      mobileNavLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          if (!mobileMenu.classList.contains('hidden')) {
+            toggleMobileMenu();
+          }
+        });
+      });
+
+      // 4. Fitur Unggah / Ganti Foto Profil dengan FileReader & localStorage
+      const STORAGE_KEY = 'avelia_profile_photo_v1';
+      const photoInput = document.getElementById('photo-upload-input');
+      const photoImg = document.getElementById('profile-photo-img');
+      const photoPlaceholder = document.getElementById('profile-photo-placeholder');
+      const uploadBtnText = document.getElementById('upload-btn-text');
+      const removePhotoBtn = document.getElementById('remove-photo-btn');
+
+      function applyPhotoToUI(dataUrl) {
+        if (dataUrl) {
+          photoImg.src = dataUrl;
+          photoImg.classList.remove('hidden');
+          photoPlaceholder.classList.add('hidden');
+          uploadBtnText.textContent = 'Ganti Foto';
+          removePhotoBtn.classList.remove('hidden');
+        } else {
+          photoImg.src = '';
+          photoImg.classList.add('hidden');
+          photoPlaceholder.classList.remove('hidden');
+          uploadBtnText.textContent = 'Unggah Foto';
+          removePhotoBtn.classList.add('hidden');
+        }
+      }
+
+      // Muat foto tersimpan dari localStorage saat halaman dibuka
+      try {
+        const savedPhoto = localStorage.getItem(STORAGE_KEY);
+        if (savedPhoto) {
+          applyPhotoToUI(savedPhoto);
+        }
+      } catch (e) {
+        console.warn('Tidak dapat membaca localStorage:', e);
+      }
+
+      // Tangani pemilihan file gambar
+      if (photoInput) {
+        photoInput.addEventListener('change', (event) => {
+          const file = event.target.files && event.target.files[0];
+          if (!file) return;
+
+          if (!file.type.startsWith('image/')) {
+            showToast('Harap pilih file gambar (JPG, PNG, atau WebP).', 'error');
+            return;
+          }
+
+          const reader = new FileReader();
+          reader.onload = function(e) {
+            const result = e.target.result;
+            applyPhotoToUI(result);
+            try {
+              localStorage.setItem(STORAGE_KEY, result);
+              showToast('Foto profil berhasil dipasang & disimpan!');
+            } catch (storageErr) {
+              // Tetap tampil di sesi saat ini jika ukuran melebihi kuota localStorage
+              showToast('Foto profil berhasil dipasang!');
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // Hapus foto yang terpasang
+      if (removePhotoBtn) {
+        removePhotoBtn.addEventListener('click', () => {
+          applyPhotoToUI(null);
+          photoInput.value = '';
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch (e) {}
+          showToast('Foto profil dikembalikan ke tampilan awal.');
+        });
+      }
+
+      // 5. Tombol Salin Alamat Email (Menggunakan document.execCommand('copy') yang kompatibel iFrame)
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      const emailAddress = 'aveliamakiwawu@gmail.com';
+
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', () => {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = emailAddress;
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+
+          try {
+            document.execCommand('copy');
+            showToast('Email berhasil disalin!');
+          } catch (err) {
+            showToast('Gagal menyalin email, silakan salin manual.', 'error');
+          } finally {
+            document.body.removeChild(tempInput);
+          }
+        });
+      }
+
+      // 6. Formulir Pesan Singkat (Membuka Mailto ke aveliamakiwawu@gmail.com)
+      const contactForm = document.getElementById('contact-form');
+      if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('sender-name').value.trim();
+          const subject = document.getElementById('sender-subject').value.trim();
+          const message = document.getElementById('sender-message').value.trim();
+
+          const fullSubject = encodeURIComponent(`[Profil Web] ${subject} - dari ${name}`);
+          const fullBody = encodeURIComponent(`Halo Avelia,\n\nPerkenalkan saya ${name}.\n\n${message}\n\nSalam hangat,\n${name}`);
+
+          showToast('Membuka aplikasi email Anda...');
+          window.location.href = `mailto:${emailAddress}?subject=${fullSubject}&body=${fullBody}`;
+        });
+      }
+    });
+  </script>
+</body>
+</html>
+```
