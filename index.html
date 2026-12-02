@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avelia Chantica Rahel Makiwawu | Personal Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgundy: {
+                            950: '#38040e',
+                            900: '#590d22',
+                            800: '#800f2f',
+                            700: '#a4133c',
+                            600: '#c9184a',
+                        },
+                        rosepink: {
+                            500: '#ff4d6d',
+                            400: '#ff758f',
+                            300: '#ff8fa3',
+                            200: '#ffb3c1',
+                            100: '#ffccd5',
+                            50: '#fff0f3',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #fff0f3;
+            color: #38040e;
+            overflow-x: hidden;
+        }
+        /* Glassmorphism */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 179, 193, 0.45);
+            box-shadow: 0 10px 30px -5px rgba(89, 13, 34, 0.08);
+        }
+        .glass-dark {
+            background: rgba(89, 13, 34, 0.9);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 179, 193, 0.25);
+        }
+        /* AI Animated Profile Ring */
+        @keyframes spinSlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 25px rgba(255, 117, 143, 0.45), 0 0 50px rgba(128, 15, 47, 0.2); }
+            50% { box-shadow: 0 0 40px rgba(255, 77, 109, 0.7), 0 0 70px rgba(89, 13, 34, 0.35); }
+        }
+        .ai-ring {
+            background: conic-gradient(from 0deg, #590d22, #ff758f, #ffb3c1, #a4133c, #590d22);
+            animation: spinSlow 8s linear infinite;
+        }
+        .ai-glow {
+            animation: pulseGlow 4s ease-in-out infinite;
+        }
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Typing Cursor */
+        .cursor-blink {
+            display: inline-block;
+            width: 2px;
+            height: 1.1em;
+            background-color: #a4133c;
+            margin-left: 3px;
+            vertical-align: middle;
+            animation: blink 0.9s infinite;
+        }
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fff0f3;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c9184a;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-burgundy-700 selection:text-white relative">
+
+    <!-- Interactive AI Neural Network Background -->
+    <canvas id="ai-neural-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-75"></canvas>
+
+    <!-- Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 py-4 px-4 sm:px-8">
+        <nav class="max-w-6xl mx-auto glass-card rounded-full px-6 py-3 flex items-center justify-between">
+            <a href="#home" class="font-serif font-bold text-xl tracking-tight text-burgundy-900 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-rosepink-500 animate-ping"></span>
+                <span>Avelia<span class="text-rosepink-500">.</span></span>
+            </a>
+            <div class="hidden md:flex items-center gap-7 text-sm font-medium text-burgundy-900/80">
+                <a href="#tentang" class="hover:text-burgundy-700 transition">Tentang Saya</a>
+                <a href="#minat" class="hover:text-burgundy-700 transition">Minat & Keahlian</a>
+                <a href="#pendidikan" class="hover:text-burgundy-700 transition">Perjalanan</a>
+                <a href="#kontak" class="hover:text-burgundy-700 transition">Kontak</a>
+            </div>
+            <a href="#kontak" class="bg-gradient-to-r from-burgundy-900 to-burgundy-700 hover:from-burgundy-800 hover:to-rosepink-500 text-white text-xs sm:text-sm font-medium px-5 py-2 rounded-full shadow-md transition-all duration-300 transform hover:scale-105">
+                Terhubung
+            </a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 pt-28 pb-20 px-4 sm:px-8 max-w-6xl mx-auto space-y-24">
+
+        <!-- HERO SECTION -->
+        <section id="home" class="min-h-[80vh] flex flex-col-reverse lg:flex-row items-center justify-between gap-12 pt-6">
+            <!-- Left Text -->
+            <div class="flex-1 text-center lg:text-left space-y-6">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-rosepink-200 text-burgundy-800 text-xs font-semibold tracking-wide shadow-sm">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-rosepink-500"></i>
+                    <span>Mahasiswa Perantau • Universitas Sam Ratulangi</span>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-burgundy-950 leading-tight">
+                    Avelia Chantica <br>
+                    <span class="bg-gradient-to-r from-burgundy-800 via-burgundy-600 to-rosepink-500 bg-clip-text text-transparent">
+                        Rahel Makiwawu
+                    </span>
+                </h1>
+
+                <!-- AI Dynamic Typing Effect -->
+                <div class="h-8 flex items-center justify-center lg:justify-start text-lg sm:text-xl font-medium text-burgundy-800">
+                    <span class="text-rosepink-500 mr-2 font-semibold">AI Focus:</span>
+                    <span id="ai-typing-text"></span><span class="cursor-blink"></span>
+                </div>
+
+                <p class="text-burgundy-900/80 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                    Berasal dari Kotamobagu dan kini bertumbuh di Manado. Bersemangat mengeksplorasi dunia bisnis, kewirausahaan, manajemen, pemasaran, serta pelayanan dan perhotelan.
+                </p>
+
+                <!-- Quick Info Pills -->
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2 text-xs sm:text-sm text-burgundy-900">
+                    <div class="glass-card px-4 py-2 rounded-full flex items-center gap-2">
+                        <i data-lucide="calendar" class="w-4 h-4 text-burgundy-700"></i>
+                        <span>Kotamobagu, 07 Juli 2008</span>
+                    </div>
+                    <div class="glass-card px-4 py-2 rounded-full flex items-center gap-2">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-burgundy-700"></i>
+                        <span>Domisili: Manado</span>
+                    </div>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-3">
+                    <a href="#tentang" class="px-7 py-3.5 rounded-full bg-burgundy-900 text-white font-medium text-sm shadow-lg shadow-burgundy-900/25 hover:bg-burgundy-800 transition flex items-center gap-2">
+                        <span>Kenali Saya Lebih Dekat</span>
+                        <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                    </a>
+                    <button onclick="toggleAIChat()" class="px-6 py-3.5 rounded-full glass-card text-burgundy-900 font-semibold text-sm hover:bg-white transition flex items-center gap-2 border border-rosepink-300">
+                        <i data-lucide="bot" class="w-4 h-4 text-rosepink-500"></i>
+                        <span>Tanya AI Tentang Avelia</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Profile Photo with AI Aura & Upload Feature -->
+            <div class="flex flex-col items-center space-y-4">
+                <div class="relative w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center">
+                    <!-- Rotating AI Gradient Ring -->
+                    <div class="absolute inset-0 rounded-full ai-ring ai-glow p-1.5">
+                        <div class="w-full h-full rounded-full bg-rosepink-50"></div>
+                    </div>
+                    
+                    <!-- Profile Picture Container -->
+                    <div class="relative w-[92%] h-[92%] rounded-full overflow-hidden border-4 border-white shadow-inner bg-gradient-to-br from-burgundy-900 via-burgundy-700 to-rosepink-400 flex items-center justify-center group">
+                        <img id="profile-image" src="" alt="Foto Profil Avelia Chantica Rahel Makiwawu" class="w-full h-full object-cover hidden">
+                        
+                        <!-- Elegant Placeholder if no photo uploaded yet -->
+                        <div id="profile-placeholder" class="text-center text-white p-6 flex flex-col items-center justify-center">
+                            <span class="font-serif text-5xl sm:text-6xl font-bold tracking-wider opacity-95">AM</span>
+                            <span class="text-[11px] uppercase tracking-widest mt-2 text-rosepink-100">Avelia Makiwawu</span>
+                        </div>
+
+                        <!-- Hover Overlay to Change Photo -->
+                        <label for="photo-upload" class="absolute inset-0 bg-burgundy-950/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center text-white cursor-pointer p-4 text-center">
+                            <i data-lucide="camera" class="w-7 h-7 mb-1.5 text-rosepink-200"></i>
+                            <span class="text-xs font-medium">Ganti Foto Profil</span>
+                        </label>
+                    </div>
+
+                    <!-- Floating AI Badge -->
+                    <div class="absolute -bottom-2 right-2 glass-card px-3.5 py-1.5 rounded-full flex items-center gap-1.5 shadow-md border border-rosepink-300">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span class="text-xs font-semibold text-burgundy-900">Ready to Grow</span>
+                    </div>
+                </div>
+
+                <!-- Upload Button -->
+                <div class="flex flex-col items-center">
+                    <input type="file" id="photo-upload" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+                    <label for="photo-upload" class="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 hover:bg-white text-burgundy-800 text-xs font-semibold shadow-sm border border-rosepink-200 transition">
+                        <i data-lucide="upload" class="w-3.5 h-3.5 text-rosepink-500"></i>
+                        <span>Unggah Foto Profil Anda</span>
+                    </label>
+                    <span class="text-[11px] text-burgundy-900/60 mt-1">Foto tersimpan otomatis di perangkat Anda</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- TENTANG SAYA SECTION -->
+        <section id="tentang" class="reveal">
+            <div class="glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden">
+                <div class="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-rosepink-200/40 blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-burgundy-700/10 blur-3xl pointer-events-none"></div>
+
+                <div class="max-w-3xl mx-auto text-center space-y-6 relative z-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-rosepink-500">Cerita & Perjalanan</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-burgundy-950">Tentang Saya</h2>
+                    <div class="w-16 h-1 bg-gradient-to-r from-burgundy-800 to-rosepink-400 mx-auto rounded-full"></div>
+                    
+                    <p class="text-burgundy-900/85 text-base sm:text-lg leading-relaxed text-justify sm:text-center">
+                        Halo! Perkenalkan saya <strong>Avelia Chantica Rahel Makiwawu</strong>. Saya adalah seorang mahasiswa perantau yang berasal dari <strong>Kotamobagu</strong> dan saat ini menempuh pendidikan di <strong>Universitas Sam Ratulangi, Manado</strong>. Hidup jauh dari keluarga mengajarkan saya untuk menjadi pribadi yang lebih mandiri, disiplin, bertanggung jawab, dan mampu beradaptasi dengan lingkungan baru. Saya memiliki semangat untuk terus belajar, mengembangkan kemampuan diri, serta mencari pengalaman dan relasi baru. Bagi saya, merantau bukan hanya tentang menempuh pendidikan, tetapi juga tentang proses pendewasaan diri, belajar menghadapi tantangan, dan berusaha meraih cita-cita demi masa depan yang lebih baik.
+                    </p>
+
+                    <!-- Core Values Cards -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6">
+                        <div class="bg-white/70 rounded-2xl p-4 border border-rosepink-100 text-center">
+                            <i data-lucide="compass" class="w-6 h-6 text-burgundy-700 mx-auto mb-2"></i>
+                            <h3 class="font-semibold text-sm text-burgundy-950">Mandiri</h3>
+                            <p class="text-xs text-burgundy-900/70 mt-1">Tangguh dalam perantauan</p>
+                        </div>
+                        <div class="bg-white/70 rounded-2xl p-4 border border-rosepink-100 text-center">
+                            <i data-lucide="clock" class="w-6 h-6 text-burgundy-700 mx-auto mb-2"></i>
+                            <h3 class="font-semibold text-sm text-burgundy-950">Disiplin</h3>
+                            <p class="text-xs text-burgundy-900/70 mt-1">Konsisten & bertanggung jawab</p>
+                        </div>
+                        <div class="bg-white/70 rounded-2xl p-4 border border-rosepink-100 text-center">
+                            <i data-lucide="refresh-cw" class="w-6 h-6 text-burgundy-700 mx-auto mb-2"></i>
+                            <h3 class="font-semibold text-sm text-burgundy-950">Adaptif</h3>
+                            <p class="text-xs text-burgundy-900/70 mt-1">Cepat menyatu di lingkungan baru</p>
+                        </div>
+                        <div class="bg-white/70 rounded-2xl p-4 border border-rosepink-100 text-center">
+                            <i data-lucide="trending-up" class="w-6 h-6 text-burgundy-700 mx-auto mb-2"></i>
+                            <h3 class="font-semibold text-sm text-burgundy-950">Visioner</h3>
+                            <p class="text-xs text-burgundy-900/70 mt-1">Terus belajar demi masa depan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MINAT, KEAHLIAN & BAKAT SECTION -->
+        <section id="minat" class="reveal space-y-10">
+            <div class="text-center space-y-3">
+                <span class="text-xs font-bold uppercase tracking-widest text-rosepink-500">Potensi & Passion</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-burgundy-950">Minat, Keahlian & Bakat</h2>
+                <p class="text-burgundy-900/75 max-w-2xl mx-auto text-sm sm:text-base">
+                    Kombinasi ketertarikan di bidang bisnis dan pelayanan yang didukung oleh kemampuan komunikasi serta kolaborasi interpersonal.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Left: Minat Utama (6 cards) -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="glass-card p-5 rounded-2xl hover:-translate-y-1 transition duration-300">
+                        <div class="w-10 h-10 rounded-xl bg-burgundy-900 text-rosepink-100 flex items-center justify-center mb-3">
+                            <i data-lucide="briefcase" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-burgundy-950 text-base">Bisnis & Kewirausahaan</h3>
+                        <p class="text-xs text-burgundy-900/75 mt-1.5 leading-relaxed">
+                            Tertarik pada dunia bisnis, pengembangan ide usaha, serta peluang kewirausahaan modern.
+                        </p>
+                    </div>
+
+                    <div class="glass-card p-5 rounded-2xl hover:-translate-y-1 transition duration-300">
+                        <div class="w-10 h-10 rounded-xl bg-burgundy-800 text-rosepink-100 flex items-center justify-center mb-3">
+                            <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-burgundy-950 text-base">Manajemen & Pemasaran</h3>
+                        <p class="text-xs text-burgundy-900/75 mt-1.5 leading-relaxed">
+                            Memiliki minat mendalam dalam pengelolaan strategi, organisasi tim, dan pemasaran efektif.
+                        </p>
+                    </div>
+
+                    <div class="glass-card p-5 rounded-2xl hover:-translate-y-1 transition duration-300">
+                        <div class="w-10 h-10 rounded-xl bg-burgundy-700 text-rosepink-100 flex items-center justify-center mb-3">
+                            <i data-lucide="concierge-bell" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-burgundy-950 text-base">Pelayanan & Perhotelan</h3>
+                        <p class="text-xs text-burgundy-900/75 mt-1.5 leading-relaxed">
+                            Antusias terhadap standar pelayanan prima (*hospitality*) dan pengalaman pelanggan terbaik.
+                        </p>
+                    </div>
+
+                    <div class="glass-card p-5 rounded-2xl hover:-translate-y-1 transition duration-300">
+                        <div class="w-10 h-10 rounded-xl bg-rosepink-500 text-white flex items-center justify-center mb-3">
+                            <i data-lucide="users" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-burgundy-950 text-base">Organisasi & Relasi</h3>
+                        <p class="text-xs text-burgundy-900/75 mt-1.5 leading-relaxed">
+                            Senang berorganisasi, memperluas jaringan pertemanan, dan membangun relasi positif.
+                        </p>
+                    </div>
+
+                    <div class="glass-card p-5 rounded-2xl hover:-translate-y-1 transition duration-300">
+                        <div class="w-10 h-10 rounded-xl bg-burgundy-900 text-rosepink-100 flex items-center justify-center mb-3">
+                            <i data-lucide="lightbulb" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-burgundy-950 text-base">Kreativitas & Pengembangan Diri</h3>
+                        <p class="text-xs text-burgundy-900/75 mt-1.5 leading-relaxed">
+                            Tertarik menggali ide-ide kreatif serta terus mengasah potensi diri di berbagai bidang.
+                        </p>
+                    </div>
+
+                    <div class="glass-card p-5 rounded-2xl hover:-translate-y-1 transition duration-300">
+                        <div class="w-10 h-10 rounded-xl bg-burgundy-800 text-rosepink-100 flex items-center justify-center mb-3">
+                            <i data-lucide="book-open" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-burgundy-950 text-base">Eksplorasi Hal Baru</h3>
+                        <p class="text-xs text-burgundy-900/75 mt-1.5 leading-relaxed">
+                            Senang mempelajari pengetahuan dan keterampilan baru yang mendukung pencapaian cita-cita.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right: Bakat & Keunggulan Interpersonal -->
+                <div class="lg:col-span-5 glass-dark text-white rounded-3xl p-7 sm:p-8 flex flex-col justify-between shadow-xl">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rosepink-500/20 border border-rosepink-300/30 text-rosepink-200 text-xs font-medium">
+                            <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                            <span>Bakat & Kekuatan Diri</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-white">Komunikasi & Kolaborasi</h3>
+                        <p class="text-rosepink-100/85 text-sm leading-relaxed">
+                            Saya memiliki bakat alami dalam berkomunikasi, bekerja sama dengan orang lain, membangun hubungan sosial yang hangat, serta cepat beradaptasi dengan lingkungan baru.
+                        </p>
+
+                        <!-- Skill Bars -->
+                        <div class="space-y-4 pt-3">
+                            <div>
+                                <div class="flex justify-between text-xs font-medium mb-1">
+                                    <span>Komunikasi & Hubungan Sosial</span>
+                                    <span class="text-rosepink-300">95%</span>
+                                </div>
+                                <div class="w-full h-2 bg-burgundy-950 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-rosepink-400 to-rosepink-200 rounded-full" style="width: 95%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-medium mb-1">
+                                    <span>Kerja Sama Tim & Adaptasi</span>
+                                    <span class="text-rosepink-300">92%</span>
+                                </div>
+                                <div class="w-full h-2 bg-burgundy-950 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-rosepink-400 to-rosepink-200 rounded-full" style="width: 92%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-medium mb-1">
+                                    <span>Hospitality & Pelayanan</span>
+                                    <span class="text-rosepink-300">90%</span>
+                                </div>
+                                <div class="w-full h-2 bg-burgundy-950 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-rosepink-400 to-rosepink-200 rounded-full" style="width: 90%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-medium mb-1">
+                                    <span>Kreativitas & Semangat Belajar</span>
+                                    <span class="text-rosepink-300">94%</span>
+                                </div>
+                                <div class="w-full h-2 bg-burgundy-950 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-rosepink-400 to-rosepink-200 rounded-full" style="width: 94%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 mt-6 border-t border-rosepink-200/15 flex items-center justify-between text-xs text-rosepink-200/80">
+                        <span>Siap berkontribusi & bertumbuh</span>
+                        <span class="font-semibold text-white">Manado, ID</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIWAYAT PENDIDIKAN, ORGANISASI & PRESTASI -->
+        <section id="pendidikan" class="reveal space-y-10">
+            <div class="text-center space-y-3">
+                <span class="text-xs font-bold uppercase tracking-widest text-rosepink-500">Rekam Jejak & Langkah Awal</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-burgundy-950">Pendidikan & Pengembangan Diri</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Riwayat Pendidikan -->
+                <div class="glass-card rounded-3xl p-7 border-t-4 border-t-burgundy-800 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="p-2.5 rounded-xl bg-burgundy-900/10 text-burgundy-900">
+                                <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-burgundy-900 text-white text-xs font-semibold">Sekarang</span>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-burgundy-950">Riwayat Pendidikan</h3>
+                        <p class="font-semibold text-burgundy-800 mt-3">Universitas Sam Ratulangi</p>
+                        <p class="text-xs text-burgundy-900/70 mt-0.5">Manado, Sulawesi Utara • Mahasiswa Aktif (Kuliah)</p>
+                        <p class="text-sm text-burgundy-900/80 mt-4 leading-relaxed">
+                            Menempuh pendidikan tinggi sebagai mahasiswa perantau dari Kotamobagu dengan fokus membangun kemandirian, wawasan akademik, serta jejaring profesional.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Pengalaman Organisasi -->
+                <div class="glass-card rounded-3xl p-7 border-t-4 border-t-rosepink-500 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="p-2.5 rounded-xl bg-rosepink-500/10 text-rosepink-500">
+                                <i data-lucide="network" class="w-6 h-6"></i>
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-rosepink-100 text-burgundy-900 text-xs font-semibold">Terbuka</span>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-burgundy-950">Pengalaman Organisasi</h3>
+                        <p class="text-sm text-burgundy-900/80 mt-4 leading-relaxed">
+                            Saat ini sedang membuka lembaran baru di bangku perkuliahan dan sangat antusias untuk bergabung dalam kegiatan kemahasiswaan, kepanitiaan, maupun organisasi yang dapat mengasah kepemimpinan dan relasi.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-rosepink-200/50 text-xs font-medium text-burgundy-800 flex items-center gap-1.5">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-rosepink-500"></i>
+                        <span>Siap berkolaborasi dalam tim & komunitas</span>
+                    </div>
+                </div>
+
+                <!-- Prestasi & Target -->
+                <div class="glass-card rounded-3xl p-7 border-t-4 border-t-burgundy-600 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="p-2.5 rounded-xl bg-burgundy-700/10 text-burgundy-700">
+                                <i data-lucide="star" class="w-6 h-6"></i>
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-burgundy-100 text-burgundy-900 text-xs font-semibold">Visi Masa Depan</span>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-burgundy-950">Prestasi & Pencapaian</h3>
+                        <p class="text-sm text-burgundy-900/80 mt-4 leading-relaxed">
+                            Bertekad mengukir berbagai pencapaian bermakna selama masa studi di Universitas Sam Ratulangi, khususnya di bidang kewirausahaan, manajemen, pemasaran, dan pengembangan diri.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-rosepink-200/50 text-xs font-medium text-burgundy-800 flex items-center gap-1.5">
+                        <i data-lucide="target" class="w-3.5 h-3.5 text-burgundy-700"></i>
+                        <span>Langkah awal menuju masa depan gemilang</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KONTAK SECTION -->
+        <section id="kontak" class="reveal">
+            <div class="glass-dark rounded-3xl p-8 sm:p-12 text-white relative overflow-hidden shadow-2xl">
+                <div class="absolute -right-16 -bottom-16 w-72 h-72 rounded-full bg-rosepink-500/20 blur-3xl pointer-events-none"></div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center relative z-10">
+                    <div class="space-y-4">
+                        <span class="text-xs font-bold uppercase tracking-widest text-rosepink-300">Mari Terhubung</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold">Bangun Relasi & Kolaborasi Bersama</h2>
+                        <p class="text-rosepink-100/85 text-sm sm:text-base leading-relaxed">
+                            Saya selalu senang berkenalan dengan orang-orang baru, bertukar wawasan seputar bisnis, organisasi, maupun peluang pengembangan diri. Jangan ragu untuk menyapa!
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- Email Card -->
+                        <a href="mailto:aveliamakiwawu@gmail.com" class="flex items-center justify-between p-4 sm:p-5 rounded-2xl bg-white/10 hover:bg-white/15 border border-rosepink-200/25 transition group">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-rosepink-500 text-white flex items-center justify-center shadow-md">
+                                    <i data-lucide="mail" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-rosepink-200">Email</p>
+                                    <p class="font-semibold text-sm sm:text-base break-all">aveliamakiwawu@gmail.com</p>
+                                </div>
+                            </div>
+                            <i data-lucide="external-link" class="w-5 h-5 text-rosepink-300 group-hover:translate-x-1 transition"></i>
+                        </a>
+
+                        <!-- Instagram Card -->
+                        <a href="https://instagram.com/av_eeel" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 sm:p-5 rounded-2xl bg-white/10 hover:bg-white/15 border border-rosepink-200/25 transition group">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-burgundy-700 to-rosepink-400 text-white flex items-center justify-center shadow-md">
+                                    <i data-lucide="instagram" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-rosepink-200">Instagram</p>
+                                    <p class="font-semibold text-sm sm:text-base">@av_eeel</p>
+                                </div>
+                            </div>
+                            <i data-lucide="external-link" class="w-5 h-5 text-rosepink-300 group-hover:translate-x-1 transition"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-rosepink-200/60 bg-white/50 backdrop-blur-md py-6 px-4 text-center text-xs sm:text-sm text-burgundy-900/75">
+        <p>© 2026 <strong>Avelia Chantica Rahel Makiwawu</strong> • Kotamobagu — Manado.</p>
+    </footer>
+
+    <!-- FLOATING AI PROFILE ASSISTANT WIDGET -->
+    <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+        <!-- Chat Window -->
+        <div id="ai-chat-window" class="hidden w-80 sm:w-96 glass-card rounded-3xl shadow-2xl border border-rosepink-300 overflow-hidden mb-3 transition-all duration-300">
+            <div class="bg-gradient-to-r from-burgundy-900 to-burgundy-700 p-4 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-rosepink-400/30 flex items-center justify-center border border-rosepink-200/40">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-rosepink-100"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm leading-none">Avelia AI Assistant</h4>
+                        <span class="text-[11px] text-rosepink-200">Asisten Profil Interaktif</span>
+                    </div>
+                </div>
+                <button onclick="toggleAIChat()" class="text-rosepink-200 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Messages Container -->
+            <div id="ai-chat-messages" class="p-4 h-64 overflow-y-auto space-y-3 text-xs sm:text-sm bg-rosepink-50/70">
+                <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm border border-rosepink-100 text-burgundy-950">
+                    Halo! Saya asisten AI virtual Avelia. Klik pertanyaan di bawah untuk mengenal <strong>Avelia Chantica Rahel Makiwawu</strong> lebih cepat:
+                </div>
+            </div>
+
+            <!-- Quick Prompt Chips -->
+            <div class="p-3 bg-white border-t border-rosepink-100 flex flex-wrap gap-1.5">
+                <button onclick="askAI('asal')" class="text-[11px] px-2.5 py-1.5 rounded-full bg-rosepink-50 hover:bg-rosepink-100 text-burgundy-900 font-medium border border-rosepink-200 transition">
+                    Asal & Kampus?
+                </button>
+                <button onclick="askAI('minat')" class="text-[11px] px-2.5 py-1.5 rounded-full bg-rosepink-50 hover:bg-rosepink-100 text-burgundy-900 font-medium border border-rosepink-200 transition">
+                    Minat & Bakat?
+                </button>
+                <button onclick="askAI('karakter')" class="text-[11px] px-2.5 py-1.5 rounded-full bg-rosepink-50 hover:bg-rosepink-100 text-burgundy-900 font-medium border border-rosepink-200 transition">
+                    Kepribadian?
+                </button>
+                <button onclick="askAI('kontak')" class="text-[11px] px-2.5 py-1.5 rounded-full bg-rosepink-50 hover:bg-rosepink-100 text-burgundy-900 font-medium border border-rosepink-200 transition">
+                    Cara Menghubungi?
+                </button>
+            </div>
+        </div>
+
+        <!-- Floating Trigger Button -->
+        <button onclick="toggleAIChat()" class="w-14 h-14 rounded-full bg-gradient-to-tr from-burgundy-900 via-burgundy-700 to-rosepink-500 text-white shadow-xl shadow-burgundy-900/30 flex items-center justify-center hover:scale-105 transition transform">
+            <i data-lucide="bot" class="w-6 h-6"></i>
+        </button>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // 1. Profile Photo Upload & LocalStorage Persistence
+        const profileImg = document.getElementById('profile-image');
+        const profilePlaceholder = document.getElementById('profile-placeholder');
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedPhoto = localStorage.getItem('avelia_profile_photo');
+            if (savedPhoto) {
+                profileImg.src = savedPhoto;
+                profileImg.classList.remove('hidden');
+                profilePlaceholder.classList.add('hidden');
+            }
+        });
+
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                profileImg.src = dataUrl;
+                profileImg.classList.remove('hidden');
+                profilePlaceholder.classList.add('hidden');
+                try {
+                    localStorage.setItem('avelia_profile_photo', dataUrl);
+                } catch (err) {
+                    console.warn('Ukuran foto terlalu besar untuk disimpan di cache browser, namun tetap tampil di sesi ini.');
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // 2. AI Typing Animation in Hero
+        const typingPhrases = [
+            "Bisnis & Kewirausahaan",
+            "Manajemen & Pemasaran",
+            "Pelayanan & Perhotelan",
+            "Komunikasi & Relasi Sosial",
+            "Kreativitas & Pengembangan Diri"
+        ];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingEl = document.getElementById('ai-typing-text');
+
+        function runTypingEffect() {
+            const currentPhrase = typingPhrases[phraseIndex];
+            if (isDeleting) {
+                typingEl.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingEl.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let speed = isDeleting ? 45 : 85;
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                speed = 1800;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % typingPhrases.length;
+                speed = 400;
+            }
+            setTimeout(runTypingEffect, speed);
+        }
+        runTypingEffect();
+
+        // 3. Interactive AI Neural Network Canvas (Pink Burgundy Palette)
+        const canvas = document.getElementById('ai-neural-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = { x: null, y: null, radius: 140 };
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initParticles();
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.x;
+            mouse.y = e.y;
+        });
+        window.addEventListener('mouseout', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2.5 + 1.2;
+                this.vx = (Math.random() - 0.5) * 0.7;
+                this.vy = (Math.random() - 0.5) * 0.7;
+                this.color = Math.random() > 0.5 ? '#800f2f' : '#ff4d6d';
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(Math.floor((canvas.width * canvas.height) / 16000), 75);
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateNeuralNet() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 130) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(164, 19, 60, ${0.18 * (1 - dist / 130)})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+
+                if (mouse.x && mouse.y) {
+                    const dx = particles[i].x - mouse.x;
+                    const dy = particles[i].y - mouse.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < mouse.radius) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(255, 77, 109, ${0.35 * (1 - dist / mouse.radius)})`;
+                        ctx.lineWidth = 1.1;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateNeuralNet);
+        }
+
+        resizeCanvas();
+        animateNeuralNet();
+
+        // 4. Scroll Reveal Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // 5. AI Assistant Interactive Logic
+        const aiChatWindow = document.getElementById('ai-chat-window');
+        const aiChatMessages = document.getElementById('ai-chat-messages');
+
+        function toggleAIChat() {
+            aiChatWindow.classList.toggle('hidden');
+        }
+
+        const aiKnowledgeBase = {
+            asal: {
+                q: "Dari mana asal Avelia dan kuliah di mana?",
+                a: "Avelia lahir di Kotamobagu pada 07 Juli 2008. Saat ini ia berdomisili di Manado sebagai mahasiswa perantau di Universitas Sam Ratulangi."
+            },
+            minat: {
+                q: "Apa saja minat dan bakat Avelia?",
+                a: "Avelia sangat tertarik pada dunia bisnis, kewirausahaan, manajemen, pemasaran, serta pelayanan dan perhotelan. Ia juga berbakat dalam komunikasi, kerja sama tim, dan membangun relasi sosial."
+            },
+            karakter: {
+                q: "Bagaimana kepribadian Avelia?",
+                a: "Pengalaman merantau membentuk Avelia menjadi pribadi yang mandiri, disiplin, bertanggung jawab, adaptif di lingkungan baru, serta memiliki semangat tinggi untuk terus belajar."
+            },
+            kontak: {
+                q: "Bagaimana cara menghubungi Avelia?",
+                a: "Anda dapat terhubung dengan Avelia melalui Instagram di @av_eeel atau mengirim email ke aveliamakiwawu@gmail.com."
+            }
+        };
+
+        function askAI(topic) {
+            const item = aiKnowledgeBase[topic];
+            if (!item) return;
+
+            // User bubble
+            const userDiv = document.createElement('div');
+            userDiv.className = "bg-burgundy-800 text-white p-3 rounded-2xl rounded-tr-none ml-auto max-w-[85%] shadow-sm";
+            userDiv.textContent = item.q;
+            aiChatMessages.appendChild(userDiv);
+
+            // AI bubble with typing effect
+            const aiDiv = document.createElement('div');
+            aiDiv.className = "bg-white p-3 rounded-2xl rounded-tl-none shadow-sm border border-rosepink-100 text-burgundy-950 max-w-[90%]";
+            aiChatMessages.appendChild(aiDiv);
+            aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
+
+            let i = 0;
+            const interval = setInterval(() => {
+                aiDiv.textContent += item.a.charAt(i);
+                i++;
+                aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
+                if (i >= item.a.length) clearInterval(interval);
+            }, 18);
+        }
+    </script>
+</body>
+</html>
